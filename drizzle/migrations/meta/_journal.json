@@ -120,6 +120,13 @@
       "when": 1793536182566,
       "tag": "0016_point_author",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795790346468,
+      "tag": "0017_tighten_permissions_settings_parceiros",
+      "breakpoints": true
     }
   ]
 }
