@@ -61,9 +61,7 @@ export function MediaPlayer({ url, title, onClose }: Props) {
           )
         )}
         {info.kind === "instagram" && (
-          <div className="max-h-[70vh] overflow-y-auto">
-            <InstagramEmbed key={info.src} url={info.src} title={title} />
-          </div>
+          <InstagramEmbed key={info.src} url={info.src} title={title} />
         )}
         {info.kind === "audio" && (
           <audio src={info.src} controls autoPlay className="w-full" />

@@ -1,3 +1,4 @@
+import { useId } from "react";
 // Ícones SVG oficiais YouTube, Spotify e TikTok.
 // Usados nos cards de pontos para indicar a origem do áudio.
 
@@ -43,6 +44,27 @@ export function TikTokGlyph({ size = 18 }: { size?: number }) {
         fill="currentColor"
         d="M23.2 10v3.4a8.6 8.6 0 0 1-5.1-1.6v7.4a6.7 6.7 0 1 1-6.7-6.7c.3 0 .7 0 1 .1v3.5a3.3 3.3 0 1 0 2.3 3.1V4.7h3.4A5.3 5.3 0 0 0 23.2 10Z"
       />
+    </svg>
+  );
+}
+
+export function InstagramGlyph({ size = 18 }: { size?: number }) {
+  // Glifo do Instagram com gradiente oficial, desenhado dentro da mesma área
+  // visual dos demais ícones (margem de 3px no viewBox 24) para não parecer maior.
+  const gid = `ig-grad-${useId().replace(/:/g, "")}`;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id={gid} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#FEDA75" />
+          <stop offset="0.3" stopColor="#FA7E1E" />
+          <stop offset="0.6" stopColor="#D62976" />
+          <stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.8" fill="none" stroke={`url(#${gid})`} strokeWidth="1.9" />
+      <circle cx="12" cy="12" r="3.7" fill="none" stroke={`url(#${gid})`} strokeWidth="1.9" />
+      <circle cx="16.7" cy="7.3" r="1.1" fill={`url(#${gid})`} />
     </svg>
   );
 }
