@@ -1,3 +1,4 @@
+import { normalizeMediaUrl } from "@/lib/embed";
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useCategorias } from "@/contexts/CategoriasContext";
@@ -82,7 +83,8 @@ export function PontoFormDialog({ open, onClose, onSave, ponto, defaultCategoria
       const error = validatePontoFields({ nome: nome.trim(), letra: version.letra, puxador: puxador.trim(), audio: version.video_url.startsWith("audio/") ? "" : version.video_url });
       if (error) { toast.error(error); return; }
     }
-    const main = publishedVersions(versions)[0] ?? versions[0];
+    const cleanVersions = versions.map(v => ({ ...v, video_url: normalizeMediaUrl(v.video_url) }));
+    const main = publishedVersions(cleanVersions)[0] ?? cleanVersions[0];
     if (!main) return;
     const invalid = validatePontoFields({ nome: nome.trim(), letra: main.letra, puxador: puxador.trim(), audio: main.video_url.startsWith("audio/") ? "" : main.video_url });
     if (invalid) { toast.error(invalid); return; }
@@ -92,7 +94,7 @@ export function PontoFormDialog({ open, onClose, onSave, ponto, defaultCategoria
       nome: nome.trim(),
       categoria,
       subcategorias,
-      versions,
+      versions: cleanVersions,
       classificacoes: main.classificacoes,
       letra: main.letra.toUpperCase(),
       audio: main.video_url.trim(),

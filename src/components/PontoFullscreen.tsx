@@ -1,3 +1,4 @@
+import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { PointVersionNavigation, usePointVersion } from "@/components/PointVersionNavigation";
 import { LockedLetra } from "@/components/LockedLetra";
 import { PointAuthorship } from "@/components/PointAuthorship";
@@ -215,6 +216,9 @@ export function PontoFullscreen({ ponto: originalPonto, isFavorite, onClose, onT
                   Abrir no TikTok
                 </a>
               )
+            )}
+            {embed.kind === "instagram" && (
+              <InstagramEmbed key={embed.src} url={embed.src} title={ponto.nome} />
             )}
             {embed.kind === "audio" && (
               <audio src={embed.src} controls className="w-full" />

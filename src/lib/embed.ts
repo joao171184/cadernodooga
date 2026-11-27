@@ -2,7 +2,7 @@
 // O valor vem do banco (campo `audio`), então é tratado como entrada não confiável:
 // só URLs https de hosts conhecidos viram iframe/link.
 
-export type EmbedKind = "youtube" | "spotify" | "tiktok" | "audio" | "none";
+export type EmbedKind = "youtube" | "spotify" | "tiktok" | "instagram" | "audio" | "none";
 
 export interface EmbedInfo {
   kind: EmbedKind;
@@ -25,6 +25,29 @@ function parseHttpsUrl(value: string): URL | null {
   } catch {
     return null;
   }
+}
+
+const INSTAGRAM_HOSTS = new Set(["instagram.com", "www.instagram.com"]);
+
+/** Normaliza link público de post/Reel do Instagram; null se não for um. */
+export function normalizeInstagramUrl(value: string): string | null {
+  const parsed = parseHttpsUrl((value ?? "").trim());
+  if (!parsed || !INSTAGRAM_HOSTS.has(parsed.hostname.toLowerCase())) return null;
+  const m = parsed.pathname.match(/^\/(?:[A-Za-z0-9._]+\/)?(p|reel|reels)\/([A-Za-z0-9_-]{5,40})\/?$/);
+  if (!m) return null;
+  const type = m[1] === "p" ? "p" : "reel";
+  return `https://www.instagram.com/${type}/${m[2]}/`;
+}
+
+export function isInstagramHost(value: string): boolean {
+  const parsed = parseHttpsUrl((value ?? "").trim());
+  return !!parsed && INSTAGRAM_HOSTS.has(parsed.hostname.toLowerCase());
+}
+
+/** Retorna a URL que deve ser salva (Instagram normalizado; demais intactos). */
+export function normalizeMediaUrl(value: string): string {
+  const v = (value ?? "").trim();
+  return normalizeInstagramUrl(v) ?? v;
 }
 
 export function getEmbedInfo(url: string): EmbedInfo {
@@ -60,6 +83,12 @@ export function getEmbedInfo(url: string): EmbedInfo {
     const sp = path.match(/^\/(?:intl-[a-z]+\/)?(track|episode|playlist|album)\/([A-Za-z0-9]+)/);
     if (sp) return { kind: "spotify", src: `https://open.spotify.com/embed/${sp[1]}/${sp[2]}` };
     return NONE;
+  }
+
+  // Instagram (post / Reel público)
+  if (INSTAGRAM_HOSTS.has(host)) {
+    const ig = normalizeInstagramUrl(parsed.href);
+    return ig ? { kind: "instagram", src: ig, externalUrl: ig } : NONE;
   }
 
   // TikTok (video direto: /video/<id> ou /@user/video/<id>)

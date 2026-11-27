@@ -1,7 +1,7 @@
 import { LockedLetra } from "@/components/LockedLetra";
 import { PointAuthorship } from "@/components/PointAuthorship";
 import { PointVersionNavigation, usePointVersion } from "@/components/PointVersionNavigation";
-import { Heart, Pencil, Trash2, Mic2, ArrowUp, ArrowDown, Volume2, Pause, Drum, Share2, Copy, ArrowUpRight } from "lucide-react";
+import { Heart, Pencil, Trash2, Mic2, ArrowUp, ArrowDown, Volume2, Pause, Drum, Share2, Copy, ArrowUpRight, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
@@ -281,6 +281,7 @@ function MediaIconButton({
     youtube: "YouTube",
     spotify: "Spotify",
     tiktok: "TikTok",
+    instagram: "Instagram",
     audio: "Áudio",
     none: "",
   };
@@ -305,6 +306,8 @@ function MediaIconButton({
         <SpotifyGlyph size={20} />
       ) : kind === "tiktok" ? (
         <span className="text-foreground"><TikTokGlyph size={20} /></span>
+      ) : kind === "instagram" ? (
+        <span className="text-foreground"><Instagram size={20} aria-hidden="true" /></span>
       ) : (
         <div className="w-5 h-5 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
           <Volume2 size={12} />

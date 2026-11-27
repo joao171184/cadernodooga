@@ -1,5 +1,6 @@
 import { X, ExternalLink } from "lucide-react";
 import { getEmbedInfo } from "@/lib/embed";
+import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { TikTokPlayer } from "@/components/TikTokPlayer";
 
 interface Props {
@@ -58,6 +59,11 @@ export function MediaPlayer({ url, title, onClose }: Props) {
               <ExternalLink size={16} /> Abrir no TikTok
             </a>
           )
+        )}
+        {info.kind === "instagram" && (
+          <div className="max-h-[70vh] overflow-y-auto">
+            <InstagramEmbed key={info.src} url={info.src} title={title} />
+          </div>
         )}
         {info.kind === "audio" && (
           <audio src={info.src} controls autoPlay className="w-full" />

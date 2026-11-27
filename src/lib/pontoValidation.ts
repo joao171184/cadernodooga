@@ -1,4 +1,6 @@
-import { getEmbedInfo } from "@/lib/embed";
+import { getEmbedInfo, isInstagramHost } from "@/lib/embed";
+
+export const INSTAGRAM_INVALID_MESSAGE = "Insira o link público de um post ou Reel do Instagram.";
 
 export const PONTO_LIMITS = {
   nome: 300,
@@ -17,8 +19,9 @@ export function validatePontoFields(input: { nome: string; letra: string; puxado
   if (!audio) return null;
   const embed = getEmbedInfo(audio);
   const playable = embed.kind !== "none" && (embed.kind !== "audio" || embed.src.startsWith("/"));
+  if (isInstagramHost(audio) && embed.kind !== "instagram") return INSTAGRAM_INVALID_MESSAGE;
   if (audio.length > PONTO_LIMITS.audio || !SAFE_URL.test(audio) || !playable) {
-    return "Use um link https:// do YouTube, Spotify ou TikTok.";
+    return "Use um link https:// do YouTube, Spotify, TikTok ou Instagram.";
   }
   return null;
 }

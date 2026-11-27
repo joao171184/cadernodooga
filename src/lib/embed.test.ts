@@ -62,3 +62,35 @@ describe("getEmbedInfo", () => {
     }
   });
 });
+
+import { normalizeInstagramUrl as ig, normalizeMediaUrl } from "./embed";
+import { validatePontoFields, INSTAGRAM_INVALID_MESSAGE } from "./pontoValidation";
+import { getEmbedInfo as gi } from "./embed";
+import { describe as d2, it as i2, expect as e2 } from "vitest";
+
+d2("instagram", () => {
+  i2("aceita reel e post e normaliza", () => {
+    e2(ig("https://www.instagram.com/reel/ABC123xyz/?igsh=foo")).toBe("https://www.instagram.com/reel/ABC123xyz/");
+    e2(ig("https://instagram.com/p/Cxyz_12-3")).toBe("https://www.instagram.com/p/Cxyz_12-3/");
+    e2(ig("https://www.instagram.com/reels/ABC123xyz/")).toBe("https://www.instagram.com/reel/ABC123xyz/");
+    e2(gi("https://www.instagram.com/reel/ABC123xyz/").kind).toBe("instagram");
+    e2(normalizeMediaUrl(" https://instagram.com/p/ABCDE?x=1 ")).toBe("https://www.instagram.com/p/ABCDE/");
+  });
+  i2("rejeita perfil, story, outros domínios e esquemas", () => {
+    for (const u of [
+      "https://www.instagram.com/cadernodo_oga/",
+      "https://www.instagram.com/stories/user/123456/",
+      "http://www.instagram.com/reel/ABC123/",
+      "https://evil.com/reel/ABC123/",
+      "https://instagram.com.evil.com/reel/ABC123/",
+      "javascript:alert(1)",
+      '<blockquote class="instagram-media"></blockquote>',
+    ]) e2(ig(u)).toBeNull();
+    e2(validatePontoFields({ nome: "a", letra: "", puxador: "", audio: "https://www.instagram.com/stories/x/1/" })).toBe(INSTAGRAM_INVALID_MESSAGE);
+  });
+  i2("mantém outros players", () => {
+    e2(gi("https://youtu.be/dQw4w9WgXcQ").kind).toBe("youtube");
+    e2(gi("https://open.spotify.com/track/abc123").kind).toBe("spotify");
+    e2(gi("https://www.tiktok.com/@a/video/123").kind).toBe("tiktok");
+  });
+});
