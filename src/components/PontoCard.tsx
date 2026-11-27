@@ -1,7 +1,7 @@
 import { LockedLetra } from "@/components/LockedLetra";
 import { PointAuthorship } from "@/components/PointAuthorship";
 import { PointVersionNavigation, usePointVersion } from "@/components/PointVersionNavigation";
-import { Heart, Pencil, Trash2, Mic2, ArrowUp, ArrowDown, Volume2, Pause, Drum, Share2, Copy, ArrowUpRight, Instagram } from "lucide-react";
+import { Heart, Pencil, Trash2, Mic2, ArrowUp, ArrowDown, Volume2, Pause, Drum, Share2, Copy, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
@@ -307,7 +307,14 @@ function MediaIconButton({
       ) : kind === "tiktok" ? (
         <span className="text-foreground"><TikTokGlyph size={20} /></span>
       ) : kind === "instagram" ? (
-        <span className="text-foreground"><Instagram size={20} aria-hidden="true" /></span>
+        <span aria-label="Instagram" className="inline-flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FEDA75"/><stop offset="0.3" stopColor="#FA7E1E"/><stop offset="0.6" stopColor="#D62976"/><stop offset="1" stopColor="#4F5BD5"/></linearGradient></defs>
+            <rect x="2" y="2" width="20" height="20" rx="5.5" fill="none" stroke="url(#ig-grad)" strokeWidth="2.2"/>
+            <circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#ig-grad)" strokeWidth="2.2"/>
+            <circle cx="17.4" cy="6.6" r="1.4" fill="url(#ig-grad)"/>
+          </svg>
+        </span>
       ) : (
         <div className="w-5 h-5 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
           <Volume2 size={12} />
